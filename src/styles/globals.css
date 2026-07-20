@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — Secções 6, 7, 8, 9 da spec.
+ *
+ * Espaçamento: a escala dinâmica do Tailwind v4 (--spacing: 0.25rem, base 4px)
+ * já faz coincidir os múltiplos permitidos {1,2,3,4,6,8,12,16,24,32,48} com os
+ * valores em px exigidos pela Secção 8 {4,8,12,16,24,32,48,64,96,128,192}.
+ * Não existem chaves nomeadas para "restringir" nesta versão do Tailwind (o
+ * scale é calculado, não enumerado) — a disciplina é: usar SEMPRE só estes
+ * múltiplos (p-1, p-2, p-3, p-4, p-6, p-8, p-12, p-16, p-24, p-32, p-48, e
+ * equivalentes m-/gap-/inset-/top-/etc.), nunca outros números nem colchetes
+ * de valor arbitrário (bloqueado por eslint-plugin-tailwindcss).
+ */
+@theme {
+  /* Cores — Secção 6 (substitui a paleta default do Tailwind) */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #1a1a1a;
+  --color-stone: #b8a98f;
+  --color-navy: #1b3a5b;
+  --color-blood: #d81e2c;
+  --color-acid: #c6f032;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Tipografia — Secção 7 (substitui a escala default de tamanhos/pesos) */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --font-weight-*: initial;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  --text-*: initial;
+  --text-hero: clamp(4rem, 8vw, 6rem);
+  --text-hero--line-height: 1.05;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.15;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.2;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-body: 15px;
+  --text-body--line-height: 1.6;
+  --text-meta: 12px;
+  --text-meta--line-height: 1.4;
+
+  /* Grid — Secção 9 (mobile 1 col é o default sem prefixo; tablet 8 cols;
+     desktop 12 cols) */
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1200px;
+
+  --container-page: 1440px;
+
+  /* Cantos e sombras: a UI é sempre reta (decisão confirmada, sem gesto
+     decorativo). Não redefinimos as escalas de radius nem de shadow;
+     simplesmente nunca usamos essas classes utilitárias nos componentes. */
+}
+
+:root {
+  color-scheme: light only;
+}
+
+* {
+  border-color: var(--color-black);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Acessibilidade — Secção 28: foco sempre visível, nunca suprimido. */
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+/* Cursor custom (Secção 22): só aplicado via JS depois de confirmar um
+   ponteiro de rato real em desktop; nunca por CSS sozinho, para não afetar
+   touch/teclado. */
+html[data-cursor="custom"],
+html[data-cursor="custom"] * {
+  cursor: none;
+}
+
+/* Acessibilidade — Secção 28: respeitar prefers-reduced-motion também para
+   qualquer transição CSS fora do Motion System do Framer Motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
