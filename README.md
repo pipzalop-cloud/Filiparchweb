@@ -44,3 +44,4 @@ não-traduzíveis (nomes de projeto, ordem, ano, categorias) vivem em `src/data/
 Projeto pronto para a Vercel (`vercel.com/new`, importar o repositório — zero configuração
 adicional necessária).
 # Filiparchweb
+# Filiparchweb
