@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { defaultLocale, locales, localeToBcp47, type Locale } from "@/lib/i18n/config";
 import { site } from "@/data/site";
+import { ogSize } from "./og";
 
 interface BuildMetadataOptions {
   locale: Locale;
@@ -20,6 +21,12 @@ export function buildMetadata({ locale, path, title, description }: BuildMetadat
 
   const canonicalPath = `${locale === defaultLocale ? "" : `/${locale}`}${path}`;
 
+  // Caminho da imagem OG sem passar pelo redirect de canonicalização do
+  // proxy (que só existe para o prefixo /pt explícito) — evita que
+  // scrapers de redes sociais que não seguem redirects percam a imagem.
+  const ogImagePath =
+    canonicalPath === "/" ? "/opengraph-image" : `${canonicalPath}/opengraph-image`;
+
   return {
     title,
     description,
@@ -35,6 +42,7 @@ export function buildMetadata({ locale, path, title, description }: BuildMetadat
       siteName: site.name,
       locale: localeToBcp47[locale],
       type: "website",
+      images: [{ url: ogImagePath, width: ogSize.width, height: ogSize.height }],
     },
   };
 }

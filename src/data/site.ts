@@ -2,9 +2,11 @@ import type { Locale } from "@/lib/i18n/config";
 
 export const site = {
   name: "Filipa Lopes",
-  email: "hello@filipalopes.com",
-  linkedin: "https://www.linkedin.com/in/filipa-lopes",
-  url: "https://filipalopes.com",
+  email: "filipa.arch@gmail.com",
+  linkedin: "https://www.linkedin.com/in/filipa-a-lopes",
+  // Define NEXT_PUBLIC_SITE_URL na Vercel quando houver domínio próprio;
+  // até lá usa o URL de produção atual.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://filiparchweb.vercel.app",
   featuredNoteSlug: "sobre-desenhar-antes-de-medir",
 };
 
